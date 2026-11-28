@@ -66,7 +66,11 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "7deVizf4rqAroBS-kvThd17ozyDmceWGj8OVeodfRpc",
+    // One token per Google account that owns the site in Search Console
+    google: [
+      "7deVizf4rqAroBS-kvThd17ozyDmceWGj8OVeodfRpc",
+      "Cu-O9CztZhN2vDgl7bGle_uLg24qb1tzBbcU5fL9DQk",
+    ],
   },
 };
 
