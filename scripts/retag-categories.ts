@@ -27,6 +27,7 @@ type Change = { _id: string; title: string; from: string; to: string };
 
 // Suggested categories for the "Latest" posts, by post _id. Review before applying.
 const LATEST_RETAG: Record<string, string> = {
+  "6ad39620b4f91ca294ddd000": "Global", // India Set to Sustain Russian Crude Oil Imports as Trump Waives Sanctions
   "6ad0cdc2c3b586ea303f74ee": "Politics", // Supreme Court Seeks EC Response on Voter Deletion Allegations
   "6ad05fe6e464356b2dfd04ac": "Global", // US Green Card Suspension: Impact on TCS, Infosys and Indian IT Workers
   "6ad05e4e53b021372ecd569f": "Business", // Musk vs Ambani: Is India’s Satellite Internet Battle About Competition
