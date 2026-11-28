@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { getPostsByCategory } from '@/lib/posts'
 import { postDateLabel } from '@/lib/date'
 import { notFound, redirect } from 'next/navigation'
+import type { Metadata } from 'next'
+import { categoryFromSlug, categorySlug } from '@/lib/categories'
 
 export const revalidate = 60; // Cache and regenerate every 60 seconds
 
@@ -11,6 +13,17 @@ interface CategoryPageProps {
   params: Promise<{
     slug: string
   }>
+}
+
+export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const name = categoryFromSlug(decodeURIComponent(slug));
+  if (!name) return {};
+  return {
+    title: name,
+    description: `${name} news and reporting from The Indian Berg.`,
+    alternates: { canonical: `/category/${categorySlug(name)}` },
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {

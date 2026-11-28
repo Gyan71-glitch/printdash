@@ -41,10 +41,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const defaultImage = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop";
   const ogImage = post.imageUrl || defaultImage;
 
+  const canonical = `/article/${post.slug || post._id}`;
+
   return {
     title: post.title,
     description: post.excerpt || post.title,
+    alternates: { canonical },
     openGraph: {
+      url: canonical,
       title: post.title,
       description: post.excerpt || post.title,
       type: "article",

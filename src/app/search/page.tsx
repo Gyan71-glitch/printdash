@@ -5,6 +5,8 @@ import { postDateLabel } from '@/lib/date'
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "Search", robots: { index: false, follow: true } };
+
 interface SearchPageProps {
   searchParams: Promise<{ q?: string }>
 }

@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import NextTopLoader from 'nextjs-toploader';
 import { CookieConsent } from "@/components/CookieConsent";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,7 +24,7 @@ const playfair = Playfair_Display({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.theindianberg.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "The Indian Berg | Breaking barriers, shaping narrative",
     template: "%s | The Indian Berg",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "The Indian Berg | Breaking barriers, shaping narrative",
     description: "Advanced investigative reporting on modern cyber crime, forensic analysis, and the global digital underground.",
-    url: "https://www.theindianberg.com",
+    url: SITE_URL,
     siteName: "The Indian Berg",
     images: [
       {

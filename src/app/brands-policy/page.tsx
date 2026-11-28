@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Editorial & Brands Policy | The Indian Berg',
+  title: 'Editorial & Brands Policy',
   description: 'Our mission, editorial principles, and submission guidelines for articles and press releases.',
+  alternates: { canonical: '/brands-policy' },
 };
 
 export default function BrandsPolicyPage() {

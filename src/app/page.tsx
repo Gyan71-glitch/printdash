@@ -8,6 +8,8 @@ import { StockTicker } from "@/components/layout/StockTicker";
 
 export const revalidate = 60; // Cache and regenerate every 60 seconds
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function Home() {
   // Fetch all sections in parallel
   const [
