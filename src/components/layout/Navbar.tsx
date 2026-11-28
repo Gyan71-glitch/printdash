@@ -10,6 +10,7 @@ import { useSession, signOut } from 'next-auth/react'
 import Image from 'next/image'
 import { useAuth } from '@/components/auth/AuthProvider'
 import { NAV_CATEGORIES, navHref } from '@/lib/categories'
+import { SUBSCRIBE_MAILTO } from '@/lib/subscribe'
 
 
 export function Navbar() {
@@ -145,12 +146,12 @@ export function Navbar() {
                   >
                     Sign in
                   </button>
-                  <button
-                    onClick={openSignInModal}
+                  <a
+                    href={SUBSCRIBE_MAILTO}
                     className="bg-black dark:bg-white text-white dark:text-black font-black text-[9px] md:text-[10px] uppercase tracking-widest px-2.5 py-1 md:px-4 md:py-1.5 hover:bg-red-700 dark:hover:bg-zinc-200 transition-colors flex-shrink-0"
                   >
                     Subscribe
-                  </button>
+                  </a>
                 </>
               )}
             </div>
@@ -180,7 +181,7 @@ export function Navbar() {
               height={250}
               priority
               unoptimized
-              className="h-16 md:h-28 lg:h-32 w-auto mx-auto dark:invert transition-all duration-500"
+              className="h-16 md:h-20 lg:h-24 w-auto mx-auto dark:invert transition-all duration-500"
             />
 
             <p className="font-serif italic text-[13px] md:text-[14px] text-zinc-600 dark:text-zinc-400 mt-2 tracking-[0.05em] leading-none">
@@ -265,9 +266,9 @@ export function Navbar() {
                     {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
                 )}
-                <button className="bg-black dark:bg-white text-white dark:text-black text-[9px] font-black uppercase tracking-widest px-3 py-1 hover:bg-red-700 transition-colors flex-shrink-0">
+                <a href={SUBSCRIBE_MAILTO} className="bg-black dark:bg-white text-white dark:text-black text-[9px] font-black uppercase tracking-widest px-3 py-1 hover:bg-red-700 transition-colors flex-shrink-0">
                   Subscribe
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -353,12 +354,12 @@ export function Navbar() {
 
               {/* Drawer Footer */}
               <div className="flex-shrink-0 px-7 py-6 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
-                <button
-                  onClick={openSignInModal}
-                  className="w-full bg-black dark:bg-white text-white dark:text-black py-4 font-black uppercase tracking-widest text-[11px] hover:bg-red-700 dark:hover:bg-zinc-200 transition-colors"
+                <a
+                  href={SUBSCRIBE_MAILTO}
+                  className="block w-full text-center bg-black dark:bg-white text-white dark:text-black py-4 font-black uppercase tracking-widest text-[11px] hover:bg-red-700 dark:hover:bg-zinc-200 transition-colors"
                 >
                   Subscribe — Unlimited Access
-                </button>
+                </a>
                 {!session && (
                   <button
                     onClick={openSignInModal}

@@ -1,6 +1,6 @@
 import Post from '@/models/Post';
 import connectToDatabase from './mongodb';
-import { categoryFromSlug, LATEST_COUNT } from './categories';
+import { categoryFromSlug, tagsForCategory, LATEST_COUNT } from './categories';
 
 export async function getPostsBySection(section: string) {
   try {
@@ -33,8 +33,9 @@ export async function getPostsByCategory(slug: string) {
 
   try {
     await connectToDatabase();
-    // Tolerates case/whitespace variants of older free-text tags, e.g. "politics", "Economy "
-    const query = { tag: { $regex: `^\\s*${name}\\s*$`, $options: 'i' } };
+    // Tolerates case/whitespace variants of older free-text tags ("politics", "Finance ")
+    // and retired categories merged into this one ("IPO" posts show under Markets)
+    const query = { tag: { $regex: `^\\s*(${tagsForCategory(name).join('|')})\\s*$`, $options: 'i' } };
     const posts = await Post.find(query).sort({ createdAt: -1 }).lean();
     return { name, posts: JSON.parse(JSON.stringify(posts)) };
   } catch (e) {

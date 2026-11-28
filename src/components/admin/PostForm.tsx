@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import { Save, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import { CATEGORIES, isCategory } from '@/lib/categories';
+import { CATEGORIES, canonicalCategory } from '@/lib/categories';
 
 // Dynamically import react-quill-new to avoid SSR issues
 const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
@@ -23,7 +23,7 @@ export default function PostForm({ initialData, isEdit = false }: PostFormProps)
     title: initialData?.title || '',
     excerpt: initialData?.excerpt || '',
     content: initialData?.content || '',
-    tag: isCategory(initialData?.tag) ? initialData.tag : '',
+    tag: canonicalCategory(initialData?.tag) ?? '',
     section: initialData?.section || 'main_feed',
     author: initialData?.author || '',
     imageUrl: initialData?.imageUrl || '',

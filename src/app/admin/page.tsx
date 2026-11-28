@@ -26,7 +26,7 @@ const TAG_COLORS: Record<string, string> = {
   'Brands Story': 'bg-purple-900/50 text-purple-300',
   'Politics': 'bg-red-900/50 text-red-300',
   'Business': 'bg-yellow-900/50 text-yellow-300',
-  'IPO': 'bg-teal-900/50 text-teal-300',
+  'Tech': 'bg-teal-900/50 text-teal-300',
 };
 
 export default function AdminDashboard() {

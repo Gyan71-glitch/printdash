@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Globe, MessageSquare, Rss } from 'lucide-react'
+import { SUBSCRIBE_EMAIL } from '@/lib/subscribe'
 
 const footerLinks = {
   sections: [
@@ -95,13 +96,18 @@ export function Footer() {
             <h3 className="text-xl font-bold font-serif mb-2">Subscribe to our Newsletter</h3>
             <p className="text-zinc-400 text-sm">Get the latest investigative reports delivered to your inbox.</p>
           </div>
-          <form className="flex w-full md:w-auto gap-2" action="#">
+          {/* Opens the reader's mail app with their address, addressed to the subscriptions inbox */}
+          <form className="flex w-full md:w-auto gap-2" action={`mailto:${SUBSCRIBE_EMAIL}`} method="get">
+            <input type="hidden" name="subject" value="Newsletter subscription" />
             <input 
               type="email" 
+              name="body"
+              required
+              aria-label="Your email address"
               placeholder="Your email address" 
               className="bg-zinc-900 border border-zinc-800 px-4 py-2 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 rounded flex-1 md:w-72"
             />
-            <button type="button" className="bg-white text-black px-6 py-2 text-sm font-semibold hover:bg-zinc-200 transition-colors rounded">
+            <button type="submit" className="bg-white text-black px-6 py-2 text-sm font-semibold hover:bg-zinc-200 transition-colors rounded">
               Subscribe
             </button>
           </form>

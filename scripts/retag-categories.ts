@@ -1,6 +1,7 @@
 // One-off cleanup for the switch to fixed categories (src/lib/categories.ts).
 // 1. Normalises case/whitespace variants of free-text tags ("politics" -> "Politics").
 // 2. Gives the posts saved with the old default tag "Latest" a real category.
+// 3. Moves posts off retired categories (RETIRED_CATEGORIES: IPO -> Markets, Economy -> Finance).
 //
 // Run AFTER the fixed-categories code is deployed (old code would keep saving
 // "Latest" as a tag). From the repo root, with MONGODB_URI in .env.local:
@@ -15,7 +16,7 @@
 import fs from 'fs';
 import path from 'path';
 import mongoose from 'mongoose';
-import { CATEGORIES, isCategory } from '../src/lib/categories';
+import { canonicalCategory } from '../src/lib/categories';
 
 const APPLY = process.argv.includes('--apply');
 const restoreIdx = process.argv.indexOf('--restore');
@@ -97,11 +98,9 @@ async function main() {
   for (const p of await posts.find({}, { projection: { title: 1, tag: 1 } }).toArray()) {
     const from: string = p.tag ?? '';
     const id = String(p._id);
-    const to =
-      from === 'Latest' ? LATEST_RETAG[id]
-      : CATEGORIES.find((c) => c.toLowerCase() === from.trim().toLowerCase());
+    const to = canonicalCategory(from === 'Latest' ? LATEST_RETAG[id] : from);
 
-    if (!to || !isCategory(to)) unresolved.push(`${id}  tag=${JSON.stringify(from)}  ${p.title}`);
+    if (!to) unresolved.push(`${id}  tag=${JSON.stringify(from)}  ${p.title}`);
     else if (to !== from) changes.push({ _id: id, title: p.title, from, to });
   }
 
