@@ -1,12 +1,35 @@
 import Post from '@/models/Post';
 import connectToDatabase from './mongodb';
 import { categoryFromSlug, tagsForCategory, LATEST_COUNT } from './categories';
+import { DATA_IMAGE_MARKER, postImageSrc } from './postImage';
+
+// Fields list pages need. Leaves out the article body, and swaps base64 featured
+// images for a marker so the multi-MB data never leaves the database here.
+const CARD_FIELDS = {
+  title: 1, slug: 1, excerpt: 1, description: 1, author: 1, authorImageUrl: 1,
+  tag: 1, section: 1, subType: 1, timeAgo: 1, isLive: 1, showInLatest: 1,
+  order: 1, url: 1, createdAt: 1, updatedAt: 1,
+  imageUrl: {
+    $cond: [
+      { $eq: [{ $substrBytes: [{ $ifNull: ['$imageUrl', ''] }, 0, 5] }, 'data:'] },
+      DATA_IMAGE_MARKER,
+      '$imageUrl',
+    ],
+  },
+};
+
+// Plain JSON for client components, with each image pointing at a URL it can load
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- callers read arbitrary post fields, as before
+function toCards(posts: unknown[]): any[] {
+  return (JSON.parse(JSON.stringify(posts)) as { _id: string; imageUrl?: string; updatedAt?: string }[])
+    .map((p) => ({ ...p, imageUrl: postImageSrc(p) }));
+}
 
 export async function getPostsBySection(section: string) {
   try {
     await connectToDatabase();
-    const posts = await Post.find({ section }).sort({ order: 1, createdAt: -1 }).lean();
-    return JSON.parse(JSON.stringify(posts));
+    const posts = await Post.find({ section }, CARD_FIELDS).sort({ order: 1, createdAt: -1 }).lean();
+    return toCards(posts);
   } catch (e) {
     console.error("Error fetching posts by section:", e);
     return [];
@@ -17,8 +40,8 @@ export async function getPostsBySection(section: string) {
 export async function getLatestPosts() {
   try {
     await connectToDatabase();
-    const posts = await Post.find({ showInLatest: { $ne: false } }).sort({ createdAt: -1 }).limit(LATEST_COUNT).lean();
-    return JSON.parse(JSON.stringify(posts));
+    const posts = await Post.find({ showInLatest: { $ne: false } }, CARD_FIELDS).sort({ createdAt: -1 }).limit(LATEST_COUNT).lean();
+    return toCards(posts);
   } catch (e) {
     console.error("Error fetching latest posts:", e);
     return [];
@@ -36,8 +59,8 @@ export async function getPostsByCategory(slug: string) {
     // Tolerates case/whitespace variants of older free-text tags ("politics", "Finance ")
     // and retired categories merged into this one ("IPO" posts show under Markets)
     const query = { tag: { $regex: `^\\s*(${tagsForCategory(name).join('|')})\\s*$`, $options: 'i' } };
-    const posts = await Post.find(query).sort({ createdAt: -1 }).lean();
-    return { name, posts: JSON.parse(JSON.stringify(posts)) };
+    const posts = await Post.find(query, CARD_FIELDS).sort({ createdAt: -1 }).lean();
+    return { name, posts: toCards(posts) };
   } catch (e) {
     console.error("Error fetching posts by category:", e);
     return { name, posts: [] };
@@ -47,8 +70,8 @@ export async function getPostsByCategory(slug: string) {
 export async function getAllPosts() {
   try {
     await connectToDatabase();
-    const posts = await Post.find({}).sort({ order: 1, createdAt: -1 }).lean();
-    return JSON.parse(JSON.stringify(posts));
+    const posts = await Post.find({}, CARD_FIELDS).sort({ order: 1, createdAt: -1 }).lean();
+    return toCards(posts);
   } catch (e) {
     console.error("Error fetching all posts:", e);
     return [];
@@ -84,8 +107,8 @@ export async function searchPosts(query: string) {
         { tag: searchRegex },
         { content: searchRegex }
       ]
-    }).sort({ createdAt: -1 }).lean();
-    return JSON.parse(JSON.stringify(posts));
+    }, CARD_FIELDS).sort({ createdAt: -1 }).lean();
+    return toCards(posts);
   } catch (e) {
     console.error("Error searching posts:", e);
     return [];

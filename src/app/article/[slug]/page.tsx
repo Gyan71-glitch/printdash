@@ -13,6 +13,7 @@ import { AdBanner } from "@/components/ads/AdBanner"
 import { postDateLabel } from "@/lib/date"
 import type { Metadata } from "next"
 import { generateUniqueSlug } from "@/lib/slug"
+import { postImageSrc } from "@/lib/postImage"
 
 export const revalidate = 60; // Cache and regenerate every 60 seconds
 
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const defaultImage = "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop";
-  const ogImage = post.imageUrl || defaultImage;
+  const ogImage = postImageSrc(post) || defaultImage;
 
   const canonical = `/article/${post.slug || post._id}`;
 
@@ -114,7 +115,7 @@ export default async function ArticlePage({ params }: Props) {
       {/* Mobile-only Hero Header overlay style */}
       <div className="md:hidden relative w-full h-[60vh] min-h-[400px]">
         <Image 
-          src={post.imageUrl || defaultImage} 
+          src={postImageSrc(post) || defaultImage} 
           alt={post.title} 
           fill 
           className="object-cover"
@@ -197,7 +198,7 @@ export default async function ArticlePage({ params }: Props) {
               <figure className="hidden md:block w-full mb-12">
                 <div className="relative w-full aspect-[21/9] max-h-[450px] overflow-hidden bg-zinc-100 dark:bg-zinc-900 group">
                   <Image 
-                    src={post.imageUrl || defaultImage} 
+                    src={postImageSrc(post) || defaultImage} 
                     alt={post.title}
                     fill 
                     className="object-cover group-hover:scale-105 transition-transform duration-[3s]"
